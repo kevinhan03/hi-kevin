@@ -31,7 +31,7 @@ export function App() {
           초기화
         </button>
         <a href={HUB_URL} className="px-3 py-1 text-neutral-600 hover:text-neutral-900">
-          ← Kevin Web으로
+          ← Hi Kevin으로
         </a>
       </div>
     </main>

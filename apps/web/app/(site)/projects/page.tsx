@@ -3,7 +3,7 @@ import { getProjects } from "@kevin-web/project-data";
 import { PageHeader } from "@/components/PageHeader";
 import { ProjectList } from "@/components/ProjectList";
 
-export const metadata: Metadata = { title: "Projects · Kevin Web" };
+export const metadata: Metadata = { title: "Projects · Hi Kevin" };
 
 export default function ProjectsPage() {
   return (

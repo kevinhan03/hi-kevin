@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { getPosts } from "@/lib/journal";
 
-export const metadata: Metadata = { title: "Journal · Kevin Web" };
+export const metadata: Metadata = { title: "Journal · Hi Kevin" };
 
 export default async function JournalPage() {
   const posts = await getPosts();

@@ -15,7 +15,7 @@ export async function generateMetadata({
 }: PageProps<"/journal/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const { meta } = await getPost(slug);
-  return { title: `${meta.title} · Kevin Web`, description: meta.description };
+  return { title: `${meta.title} · Hi Kevin`, description: meta.description };
 }
 
 export default async function JournalPostPage({ params }: PageProps<"/journal/[slug]">) {

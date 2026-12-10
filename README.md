@@ -1,4 +1,4 @@
-# Kevin Web
+# Hi Kevin
 
 개인 서비스, 웹 게임, 인터랙티브 실험, 글을 한곳에 모아 전시하는 Personal Creative Hub입니다.
 
@@ -20,7 +20,7 @@ kevin-web/
 
 | 경로                    | 패키지 이름                  | 역할                                                   |
 | ----------------------- | ---------------------------- | ------------------------------------------------------ |
-| `apps/web`              | `@kevin-web/web`             | `/`, `/projects`, `/play`, `/journal` 라우트           |
+| `apps/web`              | `@kevin-web/web`             | 홈 플라이휠과 8개 메뉴 페이지                          |
 | `apps/playground/demo`  | `@kevin-web/playground-demo` | 데모 인터랙티브 앱                                     |
 | `packages/config`       | `@kevin-web/config`          | `tsconfig/base.json`, `nextjs.json`, `vite-react.json` |
 | `packages/project-data` | `@kevin-web/project-data`    | `Project` 타입과 프로젝트 목록                         |
@@ -63,6 +63,26 @@ pnpm --filter @kevin-web/playground-demo build
 - 환경 변수 이름은 `PLAYGROUND_<SLUG 대문자, 하이픈은 _>_URL`입니다. 예: slug `my-game` → `PLAYGROUND_MY_GAME_URL`.
 - 환경 변수는 **메인 사이트를 빌드할 때** 읽힙니다. 값을 바꾸면 메인 사이트를 다시 빌드해야 합니다.
 - Next.js Rewrite는 WebSocket을 중계하지 않습니다. 그래서 개발 중 HMR(코드 수정 즉시 반영)은 각 Vite 앱의 `server.hmr.clientPort` 설정으로 Vite 서버에 직접 연결합니다.
+
+## 홈 플라이휠
+
+홈(`/`)은 [`references/flywheel-reference.png`](references/flywheel-reference.png) 디자인을 SVG로 옮긴 플라이휠 메뉴입니다. 코드는 [`apps/web/components/flywheel/`](apps/web/components/flywheel/)에 있습니다.
+
+| 파일                  | 역할                                                          |
+| --------------------- | ------------------------------------------------------------- |
+| `flywheel.config.ts`  | 메뉴 링크, 글자 위치, 화살표 좌표, 원 모양과 색, 모바일 배치  |
+| `Flywheel.tsx`        | 전체 SVG (데스크톱·모바일 배치 전환, 하위 페이지용 작은 버전) |
+| `FlywheelNode.tsx`    | 메뉴 하나 (링크, 마우스 올림·포커스 처리)                     |
+| `FlywheelArrows.tsx`  | 손그림 화살표                                                 |
+| `geometry.ts`         | 곡선·원·화살촉 경로 계산                                      |
+| `Flywheel.module.css` | 크기 조정, 마우스 올림·포커스 효과                            |
+
+- 좌표는 레퍼런스 이미지(1448×1086)의 픽셀 좌표를 그대로 씁니다.
+- 메뉴 글자는 레퍼런스의 글자 하나하나를 측정한 상자에 폰트(Architects Daughter) 글자를 맞춰 그립니다. 폰트를 바꾸면 `GLYPHS` 값을 다시 측정해야 합니다.
+- 폭 640px 이하에서는 같은 요소를 세로로 다시 배치한 모바일 배치(`MOBILE_LAYOUT`)를 씁니다.
+- 메뉴 링크를 바꾸려면 `NODES`의 `href`를 고칩니다.
+- 홈을 제외한 모든 페이지는 좌상단에 같은 플라이휠을 작게(`<Flywheel variant="mini" />`) 보여주며, 이것이 사이트 메뉴입니다. KEVIN을 누르면 홈으로 갑니다. 현재 페이지 메뉴는 노란 형광펜 띠와 굵은 화살표(들어오고 나가는 2개)로 표시됩니다. 레이아웃은 [`apps/web/app/(site)/layout.tsx`](<apps/web/app/(site)/layout.tsx>)에 있습니다.
+- PROJECTS 양옆 화살표 두 개는 마우스를 올려 글씨가 커질 때 닿지 않도록 레퍼런스보다 8단위 짧게 그렸습니다.
 
 ## 프로젝트 메타데이터
 

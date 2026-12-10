@@ -1,0 +1,113 @@
+/* 홈 화면 전체: 플라이휠을 화면 가운데에 최대한 크게 놓는다. */
+.stage {
+  --pad: clamp(8px, 2.5vw, 32px);
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--pad);
+  background: #fff;
+  overflow: hidden;
+}
+
+.nav {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* 화면 폭과 높이 중 더 좁은 쪽에 맞춘다 (가로세로 비율은 viewBox가 유지). */
+.wheel {
+  display: block;
+  width: min(100%, calc((100svh - 2 * var(--pad)) * var(--aspect)));
+  height: auto;
+  overflow: visible;
+  color: #141414;
+}
+
+/* 폭 640px 이하에서는 세로 배치(모바일)를 보여준다. */
+.mobile {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .desktop {
+    display: none;
+  }
+
+  .mobile {
+    display: block;
+  }
+}
+
+.node {
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.label {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 200ms ease-out;
+}
+
+.node:hover .label,
+.node:focus-visible .label {
+  transform: scale(1.08);
+}
+
+/* 키보드 포커스: 손그림 느낌의 점선 테두리 */
+.focusRing {
+  opacity: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.5;
+  stroke-dasharray: 12 9;
+  stroke-linecap: round;
+}
+
+.node:focus-visible .focusRing {
+  opacity: 1;
+}
+
+.arrow {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke-width 200ms ease-out;
+}
+
+/* 하위 페이지 좌상단의 작은 플라이휠. 선 굵기는 viewBox 비율로 함께 줄어든다. */
+.miniNav {
+  display: inline-block;
+}
+
+.mini {
+  display: block;
+  width: 260px;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+  color: #141414;
+}
+
+@media (max-width: 640px) {
+  .mini {
+    width: 220px;
+  }
+}
+
+/* 작게 줄어도 키보드 포커스 테두리가 보이도록 viewBox 기준으로 굵게 한다. */
+.mini .focusRing {
+  stroke-width: 12;
+  stroke-dasharray: 36 28;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .label,
+  .arrow {
+    transition: none;
+  }
+}
