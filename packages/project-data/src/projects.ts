@@ -1,0 +1,21 @@
+import type { Project } from "./types.ts";
+
+/**
+ * 모든 프로젝트 메타데이터의 단일 출처(single source of truth).
+ * 새 프로젝트는 이 배열에 항목을 추가하기만 하면 /projects, /play 목록과
+ * 메인 사이트의 경로 연결(Rewrite)에 반영된다.
+ */
+export const projects: Project[] = [
+  {
+    id: "playground-demo",
+    slug: "demo",
+    title: "Demo",
+    description: "플레이그라운드 구조를 확인하기 위한 간단한 React + Vite 데모 앱.",
+    category: "experiment",
+    thumbnail: "/thumbnails/demo.svg",
+    type: "internal",
+    url: "/play/demo",
+    devOrigin: "http://localhost:3001",
+    status: "in-progress",
+  },
+];

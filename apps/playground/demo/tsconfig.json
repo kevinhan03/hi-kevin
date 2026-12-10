@@ -1,0 +1,4 @@
+{
+  "extends": "@kevin-web/config/tsconfig/vite-react.json",
+  "include": ["src", "vite.config.ts"]
+}

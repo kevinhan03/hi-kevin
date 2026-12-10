@@ -1,0 +1,16 @@
+{
+  "name": "@kevin-web/project-data",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@kevin-web/config": "workspace:*",
+    "typescript": "~6.0.3"
+  }
+}
