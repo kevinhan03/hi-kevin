@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
-import { getPosts } from "@/lib/journal";
+import { getPosts } from "@/lib/magazine";
 
-export const metadata: Metadata = { title: "Journal · Hi Kevin" };
+export const metadata: Metadata = { title: "Magazine · Hi Kevin" };
 
-export default async function JournalPage() {
+export default async function MagazinePage() {
   const posts = await getPosts();
 
   return (
     <>
-      <PageHeader title="Journal" description="글과 콘텐츠" />
+      <PageHeader
+        title="Magazine"
+        description="발견한 현상과 브랜드, 서비스, 사람, 문화에 대한 관찰과 생각"
+      />
       {posts.length === 0 ? (
         <p className="text-sm text-neutral-500">아직 게시된 글이 없습니다.</p>
       ) : (
@@ -18,7 +21,7 @@ export default async function JournalPage() {
           {posts.map((post) => (
             <li key={post.slug}>
               <Link
-                href={`/journal/${post.slug}`}
+                href={`/magazine/${post.slug}`}
                 className="block rounded border border-neutral-200 p-4 hover:border-neutral-400"
               >
                 <div className="flex items-center justify-between gap-4">

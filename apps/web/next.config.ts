@@ -19,6 +19,16 @@ const nextConfig: NextConfig = {
   // 워크스페이스 패키지를 TypeScript 소스 그대로 가져와 트랜스파일한다.
   transpilePackages: ["@kevin-web/project-data"],
 
+  // Journal과 Explore는 Magazine으로 합쳤다. 옛 주소로 들어오면 Magazine으로 보낸다.
+  // 나중에 옛 주소를 다시 쓸 수 있도록, 브라우저가 기억하지 않는 임시 리다이렉트(307)로 둔다.
+  async redirects() {
+    return [
+      { source: "/journal", destination: "/magazine", permanent: false },
+      { source: "/journal/:slug", destination: "/magazine/:slug", permanent: false },
+      { source: "/explore", destination: "/magazine", permanent: false },
+    ];
+  },
+
   async rewrites() {
     return getProjectsByType("internal").flatMap((project) => {
       const target = playgroundTarget(project.slug, project.url, project.devOrigin!);

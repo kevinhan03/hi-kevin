@@ -42,41 +42,46 @@ export function arrowHeadPath(tip: Point, wingA: Point, wingB: Point): string {
 }
 
 /**
- * 손그림 화살표를 새 시작점·끝점에 맞춘다. 몸통은 회전·확대해 곡선의 흔들림을 그대로 살리고,
- * 화살촉은 회전만 해서 크기를 유지한다.
+ * 손그림 화살표를 만든다. start에서 tip까지 2차 곡선으로 잇고(bend만큼 진행 방향의
+ * 왼쪽, 즉 시계 방향 플라이휠의 바깥쪽으로 휨), wobble만큼 손떨림을 더한다.
+ * 화살촉은 양 날개의 길이와 각도를 조금 다르게 해서 손으로 그은 느낌을 낸다.
  */
-export function refitArrow(
-  shaft: readonly Point[],
+export function handDrawnArrow(
+  start: Point,
   tip: Point,
-  wings: readonly [Point, Point],
-  newStart: Point,
-  newTip: Point,
+  bend: number,
+  wobble = 0,
 ): { shaft: Point[]; tip: Point; wings: [Point, Point] } {
-  const start = shaft[0]!;
-  const angle =
-    Math.atan2(newTip[1] - newStart[1], newTip[0] - newStart[0]) -
-    Math.atan2(tip[1] - start[1], tip[0] - start[0]);
-  const scale =
-    Math.hypot(newTip[0] - newStart[0], newTip[1] - newStart[1]) /
-    Math.hypot(tip[0] - start[0], tip[1] - start[1]);
-  const cos = Math.cos(angle);
-  const sin = Math.sin(angle);
-  const rotate = ([x, y]: Point, origin: Point, k: number): Point => {
-    const dx = (x - origin[0]) * k;
-    const dy = (y - origin[1]) * k;
-    return [dx * cos - dy * sin, dx * sin + dy * cos];
+  const [sx, sy] = start;
+  const [tx, ty] = tip;
+  const length = Math.hypot(tx - sx, ty - sy);
+  const nx = (ty - sy) / length;
+  const ny = -(tx - sx) / length;
+  const cx = (sx + tx) / 2 + nx * bend;
+  const cy = (sy + ty) / 2 + ny * bend;
+  const at = (t: number): Point => {
+    const u = 1 - t;
+    const shake = wobble * Math.sin(t * Math.PI * 2.5) * Math.sin(t * Math.PI);
+    return [
+      u * u * sx + 2 * u * t * cx + t * t * tx + nx * shake,
+      u * u * sy + 2 * u * t * cy + t * t * ty + ny * shake,
+    ];
   };
-  const moveShaft = (p: Point): Point => {
-    const [x, y] = rotate(p, start, scale);
-    return [newStart[0] + x, newStart[1] + y];
+  const steps = 10;
+  const shaft = Array.from({ length: steps }, (_, i) => at(i / steps)).map(
+    ([x, y]) => [r(x), r(y)] as const,
+  );
+
+  const [px, py] = at(0.9);
+  const dl = Math.hypot(tx - px, ty - py);
+  const dx = (tx - px) / dl;
+  const dy = (ty - py) / dl;
+  const wing = (degrees: number, size: number): Point => {
+    const a = (degrees * Math.PI) / 180;
+    return [
+      r(tx - size * (dx * Math.cos(a) - dy * Math.sin(a))),
+      r(ty - size * (dx * Math.sin(a) + dy * Math.cos(a))),
+    ];
   };
-  const moveWing = (p: Point): Point => {
-    const [x, y] = rotate(p, tip, 1);
-    return [newTip[0] + x, newTip[1] + y];
-  };
-  return {
-    shaft: shaft.map(moveShaft),
-    tip: newTip,
-    wings: [moveWing(wings[0]), moveWing(wings[1])],
-  };
+  return { shaft, tip, wings: [wing(36, 46), wing(-30, 42)] };
 }

@@ -110,7 +110,7 @@ function FlywheelSvg({
   );
 }
 
-/** 지금 보고 있는 페이지에 해당하는 메뉴 주소 (/journal/hello-world → /journal) */
+/** 지금 보고 있는 페이지에 해당하는 메뉴 주소 (/magazine/hello-world → /magazine) */
 function currentMenuHref(pathname: string) {
   const hrefs = [CENTER, ...NODES].map((node) => node.href);
   if (pathname === "/") return "/";

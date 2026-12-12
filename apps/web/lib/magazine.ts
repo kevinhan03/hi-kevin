@@ -3,7 +3,8 @@ import path from "node:path";
 import type { ComponentType } from "react";
 
 /**
- * Journal 글은 content/journal/<slug>.mdx 파일 하나로 관리한다.
+ * Magazine 글은 content/magazine/<slug>.mdx 파일 하나로 관리한다.
+ * (기존 Journal과 Explore를 합친 곳. 옛 주소 /journal, /explore는 next.config.ts에서 리다이렉트한다.)
  * 파일 맨 위에 다음 형식의 metadata를 내보내야 한다.
  *
  *   export const metadata = {
@@ -19,7 +20,7 @@ export interface PostMeta {
   description: string;
 }
 
-const CONTENT_DIR = path.join(process.cwd(), "content", "journal");
+const CONTENT_DIR = path.join(process.cwd(), "content", "magazine");
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -29,7 +30,7 @@ export async function getPostSlugs(): Promise<string[]> {
 }
 
 function parseMeta(slug: string, value: unknown): PostMeta {
-  const where = `content/journal/${slug}.mdx`;
+  const where = `content/magazine/${slug}.mdx`;
   if (!SLUG_PATTERN.test(slug)) {
     throw new Error(`${where}: 파일 이름은 영문 소문자, 숫자, 하이픈만 쓸 수 있습니다.`);
   }
@@ -46,7 +47,7 @@ function parseMeta(slug: string, value: unknown): PostMeta {
 }
 
 export async function getPost(slug: string): Promise<{ meta: PostMeta; Content: ComponentType }> {
-  const mod = await import(`@/content/journal/${slug}.mdx`);
+  const mod = await import(`@/content/magazine/${slug}.mdx`);
   return { meta: parseMeta(slug, mod.metadata), Content: mod.default };
 }
 

@@ -1,22 +1,15 @@
-import { ARROWS, STROKE, type FlywheelLayout } from "./flywheel.config";
-import { arrowHeadPath, refitArrow, smoothPath } from "./geometry";
+import { STROKE, type FlywheelLayout } from "./flywheel.config";
+import { arrowHeadPath, smoothPath } from "./geometry";
 import styles from "./Flywheel.module.css";
 
 function arrowPaths(layout: FlywheelLayout) {
-  return ARROWS.map((arrow) => {
-    const key = `${arrow.from}-${arrow.to}`;
-    const override = layout.arrows?.[key];
-    const { shaft, tip, wings } = override
-      ? refitArrow(arrow.shaft, arrow.tip, arrow.wings, override.start, override.tip)
-      : arrow;
-    return {
-      key,
-      from: arrow.from,
-      to: arrow.to,
-      shaft: smoothPath([...shaft, tip]),
-      head: arrowHeadPath(tip, wings[0], wings[1]),
-    };
-  });
+  return layout.arrows.map(({ from, to, shaft, tip, wings }) => ({
+    key: `${from}-${to}`,
+    from,
+    to,
+    shaft: smoothPath([...shaft, tip]),
+    head: arrowHeadPath(tip, wings[0], wings[1]),
+  }));
 }
 
 /** 메뉴 사이를 잇는 손그림 화살표. activeIds 중 하나와 연결된 화살표는 굵게 강조한다. */

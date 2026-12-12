@@ -20,7 +20,7 @@ kevin-web/
 
 | 경로                    | 패키지 이름                  | 역할                                                   |
 | ----------------------- | ---------------------------- | ------------------------------------------------------ |
-| `apps/web`              | `@kevin-web/web`             | 홈 플라이휠과 8개 메뉴 페이지                          |
+| `apps/web`              | `@kevin-web/web`             | 홈 플라이휠과 6개 메뉴 페이지                          |
 | `apps/playground/demo`  | `@kevin-web/playground-demo` | 데모 인터랙티브 앱                                     |
 | `packages/config`       | `@kevin-web/config`          | `tsconfig/base.json`, `nextjs.json`, `vite-react.json` |
 | `packages/project-data` | `@kevin-web/project-data`    | `Project` 타입과 프로젝트 목록                         |
@@ -77,12 +77,15 @@ pnpm --filter @kevin-web/playground-demo build
 | `geometry.ts`         | 곡선·원·화살촉 경로 계산                                      |
 | `Flywheel.module.css` | 크기 조정, 마우스 올림·포커스 효과                            |
 
-- 좌표는 레퍼런스 이미지(1448×1086)의 픽셀 좌표를 그대로 씁니다.
-- 메뉴 글자는 레퍼런스의 글자 하나하나를 측정한 상자에 폰트(Architects Daughter) 글자를 맞춰 그립니다. 폰트를 바꾸면 `GLYPHS` 값을 다시 측정해야 합니다.
+- 메뉴는 시계 방향으로 PROJECTS → PLAYGROUND → EXPERIMENTS → MAGAZINE → COLLECTIONS → ABOUT 6개입니다. 순서와 링크는 `NODES`에서 정합니다.
+- 좌표계는 레퍼런스 이미지(1448×1086)의 픽셀 좌표입니다. 원과 KEVIN은 레퍼런스 그대로이고, 메뉴 위치는 6개에 맞게 다시 배치했습니다.
+- 메뉴 글자는 레퍼런스의 글자 하나하나를 측정한 상자에 폰트(Architects Daughter) 글자를 맞춰 그립니다. 레퍼런스에 없는 MAGAZINE은 레퍼런스의 같은 글자 크기를 가져와 조합했습니다. 폰트를 바꾸면 `GLYPHS` 값을 다시 측정해야 합니다.
+- 화살표는 각 배치(`DESKTOP_LAYOUT`, `MOBILE_LAYOUT`)의 `arrows`에서 시작점·끝점·휘는 정도(`bend`)·손떨림(`wobble`)으로 정의하고, `geometry.ts`의 `handDrawnArrow`가 곡선과 열린 화살촉을 만듭니다.
 - 폭 640px 이하에서는 같은 요소를 세로로 다시 배치한 모바일 배치(`MOBILE_LAYOUT`)를 씁니다.
 - 메뉴 링크를 바꾸려면 `NODES`의 `href`를 고칩니다.
+- `/ideas` 페이지는 메뉴에서 빠졌지만 파일(`apps/web/app/(site)/ideas/page.tsx`)은 남아 있어 주소로 직접 들어갈 수 있습니다. 필요 없으면 지우거나 다른 곳으로 리다이렉트하세요.
 - 홈을 제외한 모든 페이지는 좌상단에 같은 플라이휠을 작게(`<Flywheel variant="mini" />`) 보여주며, 이것이 사이트 메뉴입니다. KEVIN을 누르면 홈으로 갑니다. 현재 페이지 메뉴는 노란 형광펜 띠와 굵은 화살표(들어오고 나가는 2개)로 표시됩니다. 레이아웃은 [`apps/web/app/(site)/layout.tsx`](<apps/web/app/(site)/layout.tsx>)에 있습니다.
-- PROJECTS 양옆 화살표 두 개는 마우스를 올려 글씨가 커질 때 닿지 않도록 레퍼런스보다 8단위 짧게 그렸습니다.
+- 화살표 끝점은 마우스를 올려 글씨가 커질 때도 글자에 닿지 않도록 간격을 두었습니다.
 
 ## 프로젝트 메타데이터
 
@@ -158,9 +161,11 @@ pnpm --filter @kevin-web/playground-demo build
 
 `pnpm dev`와 `pnpm build`가 새 앱을 자동으로 포함하고, `localhost:3000/play/my-game`으로 열립니다.
 
-## Journal 글 쓰기
+## Magazine 글 쓰기
 
-1. `apps/web/content/journal/<slug>.mdx` 파일을 만듭니다. 파일 이름이 주소가 됩니다 (`/journal/<slug>`).
+Magazine은 이전의 Journal과 Explore를 합친 곳입니다. 옛 주소 `/journal`, `/journal/<slug>`, `/explore`는 `apps/web/next.config.ts`에서 `/magazine`으로 임시 리다이렉트(307)합니다. 브라우저가 기억하지 않으므로 나중에 옛 주소를 다시 써도 됩니다.
+
+1. `apps/web/content/magazine/<slug>.mdx` 파일을 만듭니다. 파일 이름이 주소가 됩니다 (`/magazine/<slug>`).
 2. 파일 맨 위에 metadata를 씁니다. 그 아래는 일반 마크다운으로 씁니다.
 
 ```mdx
