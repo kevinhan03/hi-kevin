@@ -1,0 +1,235 @@
+[
+  {
+    "url": "http://localhost:3000/projects",
+    "title": "Projects · Hi Kevin",
+    "text": "Projects\n\n독립 서비스와 제작물 전체 목록\n\nDemo\nPlay · experiment · in-progress\n\n플레이그라운드 구조를 확인하기 위한 간단한 React + Vite 데모 앱.",
+    "links": [
+      {
+        "text": "Kevin 홈",
+        "href": "/"
+      },
+      {
+        "text": "Projects",
+        "href": "/projects"
+      },
+      {
+        "text": "Playground",
+        "href": "/play"
+      },
+      {
+        "text": "Experiments",
+        "href": "/experiments"
+      },
+      {
+        "text": "Magazine",
+        "href": "/magazine"
+      },
+      {
+        "text": "Collections",
+        "href": "/collections"
+      },
+      {
+        "text": "About",
+        "href": "/about"
+      },
+      {
+        "text": "DemoPlay · experiment · in-progress플레이그라운드 구조를 확인하기 위한 간단한 React + Vite 데모 앱.",
+        "href": "/play/demo"
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "url": "http://localhost:3000/play",
+    "title": "Play · Hi Kevin",
+    "text": "Play\n\n직접 실행해 볼 수 있는 웹 게임과 실험\n\nDemo\nPlay · experiment · in-progress\n\n플레이그라운드 구조를 확인하기 위한 간단한 React + Vite 데모 앱.",
+    "links": [
+      {
+        "text": "Kevin 홈",
+        "href": "/"
+      },
+      {
+        "text": "Projects",
+        "href": "/projects"
+      },
+      {
+        "text": "Playground",
+        "href": "/play"
+      },
+      {
+        "text": "Experiments",
+        "href": "/experiments"
+      },
+      {
+        "text": "Magazine",
+        "href": "/magazine"
+      },
+      {
+        "text": "Collections",
+        "href": "/collections"
+      },
+      {
+        "text": "About",
+        "href": "/about"
+      },
+      {
+        "text": "DemoPlay · experiment · in-progress플레이그라운드 구조를 확인하기 위한 간단한 React + Vite 데모 앱.",
+        "href": "/play/demo"
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "url": "http://localhost:3000/experiments",
+    "title": "Experiments · Hi Kevin",
+    "text": "Experiments\n\n실험 중인 아이디어와 시도",
+    "links": [
+      {
+        "text": "Kevin 홈",
+        "href": "/"
+      },
+      {
+        "text": "Projects",
+        "href": "/projects"
+      },
+      {
+        "text": "Playground",
+        "href": "/play"
+      },
+      {
+        "text": "Experiments",
+        "href": "/experiments"
+      },
+      {
+        "text": "Magazine",
+        "href": "/magazine"
+      },
+      {
+        "text": "Collections",
+        "href": "/collections"
+      },
+      {
+        "text": "About",
+        "href": "/about"
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "url": "http://localhost:3000/magazine",
+    "title": "Magazine · Hi Kevin",
+    "text": "Magazine\n\n발견한 현상과 브랜드, 서비스, 사람, 문화에 대한 관찰과 생각\n\n예시 글\n2026-12-10\n\nMagazine 구조를 확인하기 위한 예시 글입니다. 지워도 됩니다.",
+    "links": [
+      {
+        "text": "Kevin 홈",
+        "href": "/"
+      },
+      {
+        "text": "Projects",
+        "href": "/projects"
+      },
+      {
+        "text": "Playground",
+        "href": "/play"
+      },
+      {
+        "text": "Experiments",
+        "href": "/experiments"
+      },
+      {
+        "text": "Magazine",
+        "href": "/magazine"
+      },
+      {
+        "text": "Collections",
+        "href": "/collections"
+      },
+      {
+        "text": "About",
+        "href": "/about"
+      },
+      {
+        "text": "예시 글2026-12-10Magazine 구조를 확인하기 위한 예시 글입니다. 지워도 됩니다.",
+        "href": "/magazine/hello-world"
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "url": "http://localhost:3000/magazine/hello-world",
+    "title": "예시 글 · Hi Kevin",
+    "text": "← Magazine\n\n2026-12-10\n\n예시 글\n\n이 글은 Magazine 기능이 동작하는지 확인하기 위한 예시입니다. content/magazine/ 폴더에 .mdx 파일을 추가하면 목록과 상세 페이지가 자동으로 만들어집니다.\n\n쓸 수 있는 것\n일반 마크다운 문법\n링크\n인라인 코드\n\n인용문도 쓸 수 있습니다."
+  },
+  {
+    "url": "http://localhost:3000/collections",
+    "title": "Collections · Hi Kevin",
+    "text": "Collections\n\n모아 둔 것들",
+    "links": [
+      {
+        "text": "Kevin 홈",
+        "href": "/"
+      },
+      {
+        "text": "Projects",
+        "href": "/projects"
+      },
+      {
+        "text": "Playground",
+        "href": "/play"
+      },
+      {
+        "text": "Experiments",
+        "href": "/experiments"
+      },
+      {
+        "text": "Magazine",
+        "href": "/magazine"
+      },
+      {
+        "text": "Collections",
+        "href": "/collections"
+      },
+      {
+        "text": "About",
+        "href": "/about"
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "url": "http://localhost:3000/about",
+    "title": "About · Hi Kevin",
+    "text": "About\n\nKevin에 대해",
+    "links": [
+      {
+        "text": "Kevin 홈",
+        "href": "/"
+      },
+      {
+        "text": "Projects",
+        "href": "/projects"
+      },
+      {
+        "text": "Playground",
+        "href": "/play"
+      },
+      {
+        "text": "Experiments",
+        "href": "/experiments"
+      },
+      {
+        "text": "Magazine",
+        "href": "/magazine"
+      },
+      {
+        "text": "Collections",
+        "href": "/collections"
+      },
+      {
+        "text": "About",
+        "href": "/about"
+      }
+    ],
+    "overflow": false
+  }
+]

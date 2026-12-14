@@ -1,0 +1,45 @@
+{
+  "consoleErrorsAndWarnings": [],
+  "documentResponses": [
+    {
+      "url": "http://localhost:3000/",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/projects",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/play",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/experiments",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/magazine",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/magazine/hello-world",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/collections",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/about",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/play/demo",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/ideas",
+      "status": 200
+    }
+  ]
+}

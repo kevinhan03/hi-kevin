@@ -1,0 +1,62 @@
+[
+  {
+    "url": "/",
+    "w": 1440,
+    "h": 1000,
+    "scrollWidth": 1440
+  },
+  {
+    "url": "/projects",
+    "w": 1440,
+    "h": 1000,
+    "scrollWidth": 1440
+  },
+  {
+    "url": "/play",
+    "w": 1440,
+    "h": 1000,
+    "scrollWidth": 1440
+  },
+  {
+    "url": "/experiments",
+    "w": 1440,
+    "h": 1000,
+    "scrollWidth": 1440
+  },
+  {
+    "url": "/magazine",
+    "w": 1440,
+    "h": 1000,
+    "scrollWidth": 1440
+  },
+  {
+    "url": "/magazine/hello-world",
+    "w": 1440,
+    "h": 1000,
+    "scrollWidth": 1440
+  },
+  {
+    "url": "/collections",
+    "w": 1440,
+    "h": 1000,
+    "scrollWidth": 1440
+  },
+  {
+    "url": "/about",
+    "w": 1440,
+    "h": 1000,
+    "scrollWidth": 1440
+  },
+  {
+    "url": "/play/demo",
+    "w": 1440,
+    "h": 1000,
+    "scrollWidth": 1440
+  },
+  {
+    "url": "/ideas",
+    "w": 1440,
+    "h": 1000,
+    "scrollWidth": 1440
+  }
+]

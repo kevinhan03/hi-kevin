@@ -1,0 +1,516 @@
+[
+  {
+    "url": "http://localhost:3000/",
+    "title": "Hi Kevin",
+    "w": 390,
+    "h": 844,
+    "scrollWidth": 390,
+    "text": "Hi Kevin\nK\nE\nV\nI\nN\nP\nR\nO\nJ\nE\nC\nT\nS\nP\nL\nA\nY\nG\nR\nO\nU\nN\nD\nE\nX\nP\nE\nR\nI\nM\nE\nN\nT\nS\nM\nA\nG\nA\nZ\nI\nN\nE\nC\nO\nL\nL\nE\nC\nT\nI\nO\nN\nS\nA\nB\nO\nU\nT",
+    "links": [
+      {
+        "label": "Kevin 홈",
+        "href": "/",
+        "width": 143,
+        "height": 87
+      },
+      {
+        "label": "Projects",
+        "href": "/projects",
+        "width": 182,
+        "height": 98
+      },
+      {
+        "label": "Playground",
+        "href": "/play",
+        "width": 213,
+        "height": 91
+      },
+      {
+        "label": "Experiments",
+        "href": "/experiments",
+        "width": 235,
+        "height": 68
+      },
+      {
+        "label": "Magazine",
+        "href": "/magazine",
+        "width": 206,
+        "height": 69
+      },
+      {
+        "label": "Collections",
+        "href": "/collections",
+        "width": 226,
+        "height": 65
+      },
+      {
+        "label": "About",
+        "href": "/about",
+        "width": 145,
+        "height": 79
+      }
+    ]
+  },
+  {
+    "url": "http://localhost:3000/projects",
+    "title": "Projects · Hi Kevin",
+    "w": 390,
+    "h": 844,
+    "scrollWidth": 390,
+    "text": "Projects\n\n독립 서비스와 제작물 전체 목록\n\nDemo\nPlay · experiment · in-progress\n\n플레이그라운드 구조를 확인하기 위한 간단한 React + Vite 데모 앱.",
+    "links": [
+      {
+        "label": "Kevin 홈",
+        "href": "/",
+        "width": 62,
+        "height": 38
+      },
+      {
+        "label": "Projects",
+        "href": "/projects",
+        "width": 62,
+        "height": 33
+      },
+      {
+        "label": "Playground",
+        "href": "/play",
+        "width": 72,
+        "height": 31
+      },
+      {
+        "label": "Experiments",
+        "href": "/experiments",
+        "width": 79,
+        "height": 23
+      },
+      {
+        "label": "Magazine",
+        "href": "/magazine",
+        "width": 70,
+        "height": 23
+      },
+      {
+        "label": "Collections",
+        "href": "/collections",
+        "width": 76,
+        "height": 22
+      },
+      {
+        "label": "About",
+        "href": "/about",
+        "width": 49,
+        "height": 27
+      },
+      {
+        "label": "DemoPlay · experiment · in-progress플레이그라운드 구조를 확인하기 위한 간단한 React + Vite 데모 앱.",
+        "href": "/play/demo",
+        "width": 342,
+        "height": 130
+      }
+    ]
+  },
+  {
+    "url": "http://localhost:3000/play",
+    "title": "Play · Hi Kevin",
+    "w": 390,
+    "h": 844,
+    "scrollWidth": 390,
+    "text": "Play\n\n직접 실행해 볼 수 있는 웹 게임과 실험\n\nDemo\nPlay · experiment · in-progress\n\n플레이그라운드 구조를 확인하기 위한 간단한 React + Vite 데모 앱.",
+    "links": [
+      {
+        "label": "Kevin 홈",
+        "href": "/",
+        "width": 62,
+        "height": 38
+      },
+      {
+        "label": "Projects",
+        "href": "/projects",
+        "width": 61,
+        "height": 33
+      },
+      {
+        "label": "Playground",
+        "href": "/play",
+        "width": 72,
+        "height": 31
+      },
+      {
+        "label": "Experiments",
+        "href": "/experiments",
+        "width": 79,
+        "height": 23
+      },
+      {
+        "label": "Magazine",
+        "href": "/magazine",
+        "width": 70,
+        "height": 23
+      },
+      {
+        "label": "Collections",
+        "href": "/collections",
+        "width": 76,
+        "height": 22
+      },
+      {
+        "label": "About",
+        "href": "/about",
+        "width": 49,
+        "height": 27
+      },
+      {
+        "label": "DemoPlay · experiment · in-progress플레이그라운드 구조를 확인하기 위한 간단한 React + Vite 데모 앱.",
+        "href": "/play/demo",
+        "width": 342,
+        "height": 130
+      }
+    ]
+  },
+  {
+    "url": "http://localhost:3000/experiments",
+    "title": "Experiments · Hi Kevin",
+    "w": 390,
+    "h": 844,
+    "scrollWidth": 390,
+    "text": "Experiments\n\n실험 중인 아이디어와 시도",
+    "links": [
+      {
+        "label": "Kevin 홈",
+        "href": "/",
+        "width": 62,
+        "height": 38
+      },
+      {
+        "label": "Projects",
+        "href": "/projects",
+        "width": 61,
+        "height": 33
+      },
+      {
+        "label": "Playground",
+        "href": "/play",
+        "width": 72,
+        "height": 31
+      },
+      {
+        "label": "Experiments",
+        "href": "/experiments",
+        "width": 80,
+        "height": 23
+      },
+      {
+        "label": "Magazine",
+        "href": "/magazine",
+        "width": 70,
+        "height": 23
+      },
+      {
+        "label": "Collections",
+        "href": "/collections",
+        "width": 76,
+        "height": 22
+      },
+      {
+        "label": "About",
+        "href": "/about",
+        "width": 49,
+        "height": 27
+      }
+    ]
+  },
+  {
+    "url": "http://localhost:3000/magazine",
+    "title": "Magazine · Hi Kevin",
+    "w": 390,
+    "h": 844,
+    "scrollWidth": 390,
+    "text": "Magazine\n\n발견한 현상과 브랜드, 서비스, 사람, 문화에 대한 관찰과 생각\n\n예시 글\n2026-12-10\n\nMagazine 구조를 확인하기 위한 예시 글입니다. 지워도 됩니다.",
+    "links": [
+      {
+        "label": "Kevin 홈",
+        "href": "/",
+        "width": 62,
+        "height": 38
+      },
+      {
+        "label": "Projects",
+        "href": "/projects",
+        "width": 61,
+        "height": 33
+      },
+      {
+        "label": "Playground",
+        "href": "/play",
+        "width": 72,
+        "height": 31
+      },
+      {
+        "label": "Experiments",
+        "href": "/experiments",
+        "width": 79,
+        "height": 23
+      },
+      {
+        "label": "Magazine",
+        "href": "/magazine",
+        "width": 70,
+        "height": 23
+      },
+      {
+        "label": "Collections",
+        "href": "/collections",
+        "width": 76,
+        "height": 22
+      },
+      {
+        "label": "About",
+        "href": "/about",
+        "width": 49,
+        "height": 27
+      },
+      {
+        "label": "예시 글2026-12-10Magazine 구조를 확인하기 위한 예시 글입니다. 지워도 됩니다.",
+        "href": "/magazine/hello-world",
+        "width": 342,
+        "height": 102
+      }
+    ]
+  },
+  {
+    "url": "http://localhost:3000/magazine/hello-world",
+    "title": "예시 글 · Hi Kevin",
+    "w": 390,
+    "h": 844,
+    "scrollWidth": 390,
+    "text": "← Magazine\n\n2026-12-10\n\n예시 글\n\n이 글은 Magazine 기능이 동작하는지 확인하기 위한 예시입니다. content/magazine/ 폴더에 .mdx 파일을 추가하면 목록과 상세 페이지가 자동으로 만들어집니다.\n\n쓸 수 있는 것\n일반 마크다운 문법\n링크\n인라인 코드\n\n인용문도 쓸 수 있습니다.",
+    "links": [
+      {
+        "label": "Kevin 홈",
+        "href": "/",
+        "width": 62,
+        "height": 38
+      },
+      {
+        "label": "Projects",
+        "href": "/projects",
+        "width": 61,
+        "height": 33
+      },
+      {
+        "label": "Playground",
+        "href": "/play",
+        "width": 72,
+        "height": 31
+      },
+      {
+        "label": "Experiments",
+        "href": "/experiments",
+        "width": 79,
+        "height": 23
+      },
+      {
+        "label": "Magazine",
+        "href": "/magazine",
+        "width": 70,
+        "height": 23
+      },
+      {
+        "label": "Collections",
+        "href": "/collections",
+        "width": 76,
+        "height": 22
+      },
+      {
+        "label": "About",
+        "href": "/about",
+        "width": 49,
+        "height": 27
+      },
+      {
+        "label": "← Magazine",
+        "href": "/magazine",
+        "width": 79,
+        "height": 17
+      },
+      {
+        "label": "링크",
+        "href": "/projects",
+        "width": 28,
+        "height": 19
+      }
+    ]
+  },
+  {
+    "url": "http://localhost:3000/collections",
+    "title": "Collections · Hi Kevin",
+    "w": 390,
+    "h": 844,
+    "scrollWidth": 390,
+    "text": "Collections\n\n모아 둔 것들",
+    "links": [
+      {
+        "label": "Kevin 홈",
+        "href": "/",
+        "width": 62,
+        "height": 38
+      },
+      {
+        "label": "Projects",
+        "href": "/projects",
+        "width": 61,
+        "height": 33
+      },
+      {
+        "label": "Playground",
+        "href": "/play",
+        "width": 72,
+        "height": 31
+      },
+      {
+        "label": "Experiments",
+        "href": "/experiments",
+        "width": 79,
+        "height": 23
+      },
+      {
+        "label": "Magazine",
+        "href": "/magazine",
+        "width": 70,
+        "height": 23
+      },
+      {
+        "label": "Collections",
+        "href": "/collections",
+        "width": 77,
+        "height": 22
+      },
+      {
+        "label": "About",
+        "href": "/about",
+        "width": 49,
+        "height": 27
+      }
+    ]
+  },
+  {
+    "url": "http://localhost:3000/about",
+    "title": "About · Hi Kevin",
+    "w": 390,
+    "h": 844,
+    "scrollWidth": 390,
+    "text": "About\n\nKevin에 대해",
+    "links": [
+      {
+        "label": "Kevin 홈",
+        "href": "/",
+        "width": 62,
+        "height": 38
+      },
+      {
+        "label": "Projects",
+        "href": "/projects",
+        "width": 61,
+        "height": 33
+      },
+      {
+        "label": "Playground",
+        "href": "/play",
+        "width": 72,
+        "height": 31
+      },
+      {
+        "label": "Experiments",
+        "href": "/experiments",
+        "width": 79,
+        "height": 23
+      },
+      {
+        "label": "Magazine",
+        "href": "/magazine",
+        "width": 70,
+        "height": 23
+      },
+      {
+        "label": "Collections",
+        "href": "/collections",
+        "width": 76,
+        "height": 22
+      },
+      {
+        "label": "About",
+        "href": "/about",
+        "width": 49,
+        "height": 27
+      }
+    ]
+  },
+  {
+    "url": "http://localhost:3000/play/demo",
+    "title": "Demo · Hi Kevin Playground",
+    "w": 390,
+    "h": 844,
+    "scrollWidth": 390,
+    "text": "Playground Demo\n\n원을 클릭하세요 · 클릭 수: 0\n\n초기화\n← Hi Kevin으로",
+    "links": [
+      {
+        "label": "← Hi Kevin으로",
+        "href": "/play",
+        "width": 117,
+        "height": 30
+      }
+    ]
+  },
+  {
+    "url": "http://localhost:3000/ideas",
+    "title": "Ideas · Hi Kevin",
+    "w": 390,
+    "h": 844,
+    "scrollWidth": 390,
+    "text": "Ideas\n\n떠오른 생각과 다음에 만들 것들",
+    "links": [
+      {
+        "label": "Kevin 홈",
+        "href": "/",
+        "width": 62,
+        "height": 38
+      },
+      {
+        "label": "Projects",
+        "href": "/projects",
+        "width": 61,
+        "height": 33
+      },
+      {
+        "label": "Playground",
+        "href": "/play",
+        "width": 72,
+        "height": 31
+      },
+      {
+        "label": "Experiments",
+        "href": "/experiments",
+        "width": 79,
+        "height": 23
+      },
+      {
+        "label": "Magazine",
+        "href": "/magazine",
+        "width": 70,
+        "height": 23
+      },
+      {
+        "label": "Collections",
+        "href": "/collections",
+        "width": 76,
+        "height": 22
+      },
+      {
+        "label": "About",
+        "href": "/about",
+        "width": 49,
+        "height": 27
+      }
+    ]
+  }
+]
