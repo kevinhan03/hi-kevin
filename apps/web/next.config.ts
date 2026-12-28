@@ -31,6 +31,9 @@ const nextConfig: NextConfig = {
 
   async rewrites() {
     return getProjectsByType("internal").flatMap((project) => {
+      if (project.bundled) {
+        return [{ source: project.url, destination: `${project.url}/index.html` }];
+      }
       const target = playgroundTarget(project.slug, project.url, project.devOrigin!);
       return [
         { source: project.url, destination: `${target}/` },

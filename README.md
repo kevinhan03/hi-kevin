@@ -64,6 +64,12 @@ pnpm --filter @kevin-web/playground-demo build
 - 환경 변수는 **메인 사이트를 빌드할 때** 읽힙니다. 값을 바꾸면 메인 사이트를 다시 빌드해야 합니다.
 - Next.js Rewrite는 WebSocket을 중계하지 않습니다. 그래서 개발 중 HMR(코드 수정 즉시 반영)은 각 Vite 앱의 `server.hmr.clientPort` 설정으로 Vite 서버에 직접 연결합니다.
 
+### Typewriter
+
+홈, `/projects` 또는 `/play`에서 Typewriter를 선택하거나 `/play/typewriter`로 바로 엽니다.
+`bundled: true`인 프로젝트는 `apps/web/public/play/<slug>/index.html`로 연결됩니다.
+정적 파일도 같은 디렉터리에 두며 별도 서버나 환경 변수가 필요 없습니다.
+
 ## 홈
 
 홈(`/`)은 중앙 상단의 플라이휠과 3열 카드 그리드입니다. 카드는 프로젝트와 Magazine 글로 자동으로 만들어지며, `hideFromHome: true`인 항목은 빠집니다 ([`lib/home-items.ts`](apps/web/lib/home-items.ts), [`components/HomeGrid.tsx`](apps/web/components/HomeGrid.tsx)).

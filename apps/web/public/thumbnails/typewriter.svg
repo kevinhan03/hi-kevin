@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500">
+  <title>Typewriter</title>
+  <rect width="1200" height="500" fill="#18483f"/>
+  <g transform="translate(174 146)" fill="#fff1d4">
+    <rect x="44" y="0" width="136" height="80" rx="5"/>
+    <path d="M65 23h92M65 42h61" stroke="#18483f" stroke-width="8"/>
+    <rect x="6" y="65" width="212" height="18" rx="8"/>
+    <path d="M29 94h166q12 0 15 12l14 76q3 20-17 20H17q-20 0-17-20l14-76q3-12 15-12"/>
+    <g stroke="#18483f" stroke-linecap="round" stroke-width="14">
+      <path d="M42 120h144M42 147h144" stroke-dasharray="1 27"/>
+      <path d="M70 176h84"/>
+    </g>
+    <path d="M98 70h28l-14 18Z" fill="#d74d32"/>
+  </g>
+  <text x="438" y="287" font-family="Courier New,monospace" font-size="101" font-weight="bold" letter-spacing="-3" fill="#fff1d4">Typewriter</text>
+</svg>

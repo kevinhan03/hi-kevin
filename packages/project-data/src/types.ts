@@ -26,6 +26,8 @@ export interface Project {
   url: string;
   /** internal 전용: 로컬 개발 서버 주소 (예: "http://localhost:3001") */
   devOrigin?: string;
+  /** 메인 사이트의 public/play/<slug>/index.html에서 직접 제공하는 앱 */
+  bundled?: boolean;
   status: ProjectStatus;
   /** true면 홈 그리드에서 뺀다 (/projects, /play 목록에는 그대로 나온다) */
   hideFromHome?: boolean;

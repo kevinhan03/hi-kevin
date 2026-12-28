@@ -36,7 +36,9 @@ export function validateProjects(projects: readonly Project[]): void {
       if (project.url !== `/play/${project.slug}`) {
         errors.push(`${label} internal 프로젝트의 url은 "/play/${project.slug}"여야 합니다.`);
       }
-      if (!project.devOrigin || !/^http:\/\/localhost:\d+$/.test(project.devOrigin)) {
+      if (project.bundled) {
+        if (project.devOrigin) errors.push(`${label} 정적 앱은 devOrigin을 쓰지 않습니다.`);
+      } else if (!project.devOrigin || !/^http:\/\/localhost:\d+$/.test(project.devOrigin)) {
         errors.push(
           `${label} internal 프로젝트는 devOrigin("http://localhost:<포트>")이 필요합니다.`,
         );
@@ -45,6 +47,7 @@ export function validateProjects(projects: readonly Project[]): void {
       if (!/^https?:\/\//.test(project.url)) {
         errors.push(`${label} external 프로젝트의 url은 http(s)://로 시작해야 합니다.`);
       }
+      if (project.bundled) errors.push(`${label} bundled는 internal 프로젝트에만 씁니다.`);
       if (project.devOrigin) errors.push(`${label} devOrigin은 internal 프로젝트에만 씁니다.`);
     }
   }

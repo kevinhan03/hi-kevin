@@ -9,7 +9,14 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default defineConfig([
-  globalIgnores(["**/node_modules/", "**/.next/", "**/dist/", "**/.turbo/", "**/next-env.d.ts"]),
+  globalIgnores([
+    "apps/web/public/play/typewriter/**",
+    "**/node_modules/",
+    "**/.next/",
+    "**/dist/",
+    "**/.turbo/",
+    "**/next-env.d.ts",
+  ]),
 
   // 메인 사이트 (Next.js)
   {
