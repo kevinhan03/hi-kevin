@@ -11,6 +11,7 @@ import type { ComponentType } from "react";
  *     title: "제목",
  *     date: "2026-12-10",
  *     description: "목록에 보일 한 줄 설명",
+ *     hideFromHome: true, // 선택: 홈 그리드에서 빼기
  *   };
  */
 export interface PostMeta {
@@ -18,6 +19,8 @@ export interface PostMeta {
   title: string;
   date: string;
   description: string;
+  /** true면 홈 그리드에서 뺀다 (/magazine 목록에는 그대로 나온다) */
+  hideFromHome: boolean;
 }
 
 const CONTENT_DIR = path.join(process.cwd(), "content", "magazine");
@@ -43,7 +46,7 @@ function parseMeta(slug: string, value: unknown): PostMeta {
   }
   if (typeof description !== "string")
     throw new Error(`${where}: metadata.description이 필요합니다.`);
-  return { slug, title, date, description };
+  return { slug, title, date, description, hideFromHome: meta.hideFromHome === true };
 }
 
 export async function getPost(slug: string): Promise<{ meta: PostMeta; Content: ComponentType }> {

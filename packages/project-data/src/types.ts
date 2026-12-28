@@ -27,4 +27,6 @@ export interface Project {
   /** internal 전용: 로컬 개발 서버 주소 (예: "http://localhost:3001") */
   devOrigin?: string;
   status: ProjectStatus;
+  /** true면 홈 그리드에서 뺀다 (/projects, /play 목록에는 그대로 나온다) */
+  hideFromHome?: boolean;
 }

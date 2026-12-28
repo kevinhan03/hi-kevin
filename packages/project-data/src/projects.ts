@@ -7,6 +7,28 @@ import type { Project } from "./types.ts";
  */
 export const projects: Project[] = [
   {
+    id: "digbox",
+    slug: "digbox",
+    title: "DIGBOX",
+    description: "좋아하는 옷을 기록하고 공유하며, 서로의 취향에서 새로운 스타일을 발견하는 곳.",
+    category: "service",
+    thumbnail: "/thumbnails/digbox.png",
+    type: "external",
+    url: "https://www.digbox.co.kr/",
+    status: "live",
+  },
+  {
+    id: "ting-map",
+    slug: "ting-map",
+    title: "팅맵",
+    description: "취향이 같은 사람들이 함께 만드는 장소 추천 지도.",
+    category: "service",
+    thumbnail: "/thumbnails/ting-map.png",
+    type: "external",
+    url: "https://ting-map.vercel.app/",
+    status: "live",
+  },
+  {
     id: "playground-demo",
     slug: "demo",
     title: "Demo",
@@ -17,5 +39,6 @@ export const projects: Project[] = [
     url: "/play/demo",
     devOrigin: "http://localhost:3001",
     status: "in-progress",
+    hideFromHome: true,
   },
 ];

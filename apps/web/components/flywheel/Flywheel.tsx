@@ -3,13 +3,14 @@
 import { Architects_Daughter } from "next/font/google";
 import { usePathname } from "next/navigation";
 import { useId, useState } from "react";
+import { isHomeFilter, type HomeFilter } from "@/lib/home-items";
 import {
   CENTER,
   CIRCLE,
   DESKTOP_LAYOUT,
-  MOBILE_LAYOUT,
   NODES,
   STROKE,
+  type FlywheelLabel,
   type FlywheelLayout,
 } from "./flywheel.config";
 import { FlywheelArrows } from "./FlywheelArrows";
@@ -32,15 +33,15 @@ function FlywheelSvg({
   className,
   activeId,
   currentHref,
-  markCurrent = false,
+  hrefFor,
   onActiveChange,
 }: {
   layout: FlywheelLayout;
   className: string | undefined;
   activeId: string | null;
   currentHref: string | null;
-  /** 현재 페이지 메뉴를 형광펜 띠와 굵은 화살표로 표시할지 (KEVIN 제외) */
-  markCurrent?: boolean;
+  /** 메뉴의 링크 주소를 바꾼다 (없으면 node.href) */
+  hrefFor?: (node: FlywheelLabel) => string;
   onActiveChange: (id: string | null) => void;
 }) {
   const { x, y, width, height } = layout.viewBox;
@@ -49,9 +50,8 @@ function FlywheelSvg({
   const uid = `${layout.name}-${useId().replace(/:/g, "")}`;
   const gradientId = `flywheel-fill-${uid}`;
   const roughId = `flywheel-rough-${uid}`;
-  const currentId = markCurrent
-    ? (NODES.find((node) => node.href === currentHref)?.id ?? null)
-    : null;
+  // 현재 메뉴는 형광펜 띠와 굵은 화살표로 표시한다 (KEVIN 제외).
+  const currentId = NODES.find((node) => node.href === currentHref)?.id ?? null;
   const circlePath = wobblyCircle(
     cx,
     cy,
@@ -61,7 +61,6 @@ function FlywheelSvg({
   return (
     <svg
       className={[styles.wheel, className, handwriting.className].filter(Boolean).join(" ")}
-      style={{ ["--aspect" as string]: width / height }}
       viewBox={`${x} ${y} ${width} ${height}`}
       xmlns="http://www.w3.org/2000/svg"
     >
@@ -100,6 +99,7 @@ function FlywheelSvg({
         <FlywheelNode
           key={node.id}
           label={node}
+          href={hrefFor?.(node) ?? node.href}
           position={layout.nodes?.[node.id]}
           current={node.href === currentHref}
           highlightFilterId={node.id === currentId ? roughId : undefined}
@@ -120,45 +120,43 @@ function currentMenuHref(pathname: string) {
   );
 }
 
-/**
- * variant="full": 홈 화면 전체를 쓰는 플라이휠 (모바일에서는 세로 배치).
- * variant="mini": 하위 페이지 좌상단의 작은 플라이휠 (항상 원래 배치).
- */
-export function Flywheel({ variant = "full" }: { variant?: "full" | "mini" }) {
+/** 하위 페이지 좌상단의 작은 플라이휠. 각 메뉴는 해당 페이지로 이동한다. */
+export function Flywheel() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const currentHref = currentMenuHref(usePathname());
 
-  if (variant === "mini") {
-    return (
-      <nav aria-label="Hi Kevin 메뉴" className={styles.miniNav}>
-        <FlywheelSvg
-          layout={DESKTOP_LAYOUT}
-          className={styles.mini}
-          activeId={activeId}
-          currentHref={currentHref}
-          markCurrent
-          onActiveChange={setActiveId}
-        />
-      </nav>
-    );
-  }
-
-  // 화면 폭에 따라 둘 중 하나만 보인다 (CSS). 숨겨진 쪽은 display: none이라
-  // 키보드 포커스와 스크린 리더에서도 빠진다.
   return (
-    <nav aria-label="Hi Kevin 메뉴" className={styles.nav}>
+    <nav aria-label="Hi Kevin 메뉴" className={styles.miniNav}>
       <FlywheelSvg
         layout={DESKTOP_LAYOUT}
-        className={styles.desktop}
+        className={styles.mini}
         activeId={activeId}
         currentHref={currentHref}
         onActiveChange={setActiveId}
       />
+    </nav>
+  );
+}
+
+/**
+ * 홈 중앙 상단의 로고 겸 필터. 메뉴를 누르면 홈에 머물며 카드를 거른다.
+ * 선택한 메뉴를 다시 누르거나 KEVIN을 누르면 전체 보기로 돌아간다.
+ */
+export function FilterFlywheel({ selected }: { selected: HomeFilter | null }) {
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const selectedNode = NODES.find((node) => node.id === selected);
+
+  return (
+    <nav aria-label="Hi Kevin 메뉴" className={styles.logoNav}>
       <FlywheelSvg
-        layout={MOBILE_LAYOUT}
-        className={styles.mobile}
+        layout={DESKTOP_LAYOUT}
+        className={styles.logo}
         activeId={activeId}
-        currentHref={currentHref}
+        currentHref={selectedNode?.href ?? CENTER.href}
+        hrefFor={(node) => {
+          if (!isHomeFilter(node.id)) return node.href;
+          return node.id === selected ? "/" : `/?filter=${node.id}`;
+        }}
         onActiveChange={setActiveId}
       />
     </nav>

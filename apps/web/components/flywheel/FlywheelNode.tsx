@@ -65,12 +65,14 @@ function Highlighter({ box, filterId }: { box: ReturnType<typeof bounds>; filter
 
 export function FlywheelNode({
   label,
+  href,
   position,
   current = false,
   highlightFilterId,
   onActiveChange,
 }: {
   label: FlywheelLabel;
+  href: string;
   /** 배치별 위치 변경 (없으면 label의 x, y) */
   position?: { x: number; y: number; scale?: number };
   /** 지금 보고 있는 페이지의 메뉴인지 */
@@ -89,7 +91,7 @@ export function FlywheelNode({
   return (
     <g transform={`translate(${x} ${y}) rotate(${label.rotate}) scale(${scale})`}>
       <Link
-        href={label.href}
+        href={href}
         aria-label={label.ariaLabel}
         aria-current={current ? "page" : undefined}
         className={styles.node}
