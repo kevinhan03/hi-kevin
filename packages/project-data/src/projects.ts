@@ -7,6 +7,19 @@ import type { Project } from "./types.ts";
  */
 export const projects: Project[] = [
   {
+    id: "playground-typewriter",
+    slug: "typewriter",
+    title: "Typewriter",
+    description:
+      "빈티지 타자기로 빅벤을 그려 보세요. 첫 300타를 직접 치고 나면 스페이스바로 이어 그릴 수 있어요.",
+    category: "game",
+    thumbnail: "/thumbnails/typewriter.webp",
+    type: "internal",
+    url: "/play/typewriter",
+    bundled: true,
+    status: "live",
+  },
+  {
     id: "playground-demo",
     slug: "demo",
     title: "Demo",

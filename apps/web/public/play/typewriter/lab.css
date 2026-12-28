@@ -1,0 +1,16 @@
+#offline{display:none}
+#machine.london #marks{width:448px;height:310px;left:71px;top:5px}
+#machine.london #caret{display:none}
+#scene.london #guide{top:auto;bottom:auto;top:365px;width:540px;padding:6px 12px;gap:8px}
+#scene.london #guide .lead,#scene.london #artCount,#scene.london #chooseAgain{font-size:15px}
+#scene.london #future{font-size:17px}
+#scene.london #nextKey{font:700 19px/1 var(--mono);min-width:36px;height:34px}
+#camera{font:600 13px var(--ui);color:#fff8e7;background:#211910b8;border:1px solid #ffffff35;padding:9px 14px;border-radius:20px;pointer-events:auto}
+#rushGuide{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#312318ef;color:#fff5df;padding:9px 18px;border-radius:24px;font:600 16px var(--ui);z-index:5}
+#machine.rushing #swing{animation:hammer .104s linear infinite}
+#machine.rushing .key.space .label{transform:translateY(5px)}
+@keyframes hammer{0%,100%{opacity:.44;transform:rotate(-12deg) scaleY(.61)}35%{opacity:.9;transform:scaleY(1)}65%{opacity:.6;transform:rotate(15deg) scaleY(.55)}85%{opacity:.8;transform:rotate(-3deg) scaleY(.89)}}
+#signLab{margin:10px auto;text-align:center}
+#signLab input{font:18px var(--mono);color:#352310;background:transparent;border:0;border-bottom:1px solid #b3a588;padding:6px;width:180px}
+@media(prefers-reduced-motion:reduce){#machine.rushing #swing{animation:none}}
+@media(max-width:860px){#camera{position:absolute;bottom:50px;left:0}}

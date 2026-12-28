@@ -26,5 +26,7 @@ export interface Project {
   url: string;
   /** internal 전용: 로컬 개발 서버 주소 (예: "http://localhost:3001") */
   devOrigin?: string;
+  /** 메인 사이트의 public/play/<slug>/index.html에서 직접 제공하는 앱 */
+  bundled?: boolean;
   status: ProjectStatus;
 }
